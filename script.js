@@ -1,8 +1,8 @@
 
 /* =========================================
    PETR JAKL
-   PREMIUM PERSONAL PORTFOLIO
-   CLEAN JAVASCRIPT
+   PERSONAL PORTFOLIO
+   UPDATED JAVASCRIPT
 ========================================= */
 
 
@@ -19,8 +19,11 @@ function showPage(pageId) {
     const selectedPage = document.getElementById(pageId);
 
     if (!home || !selectedPage) {
+
         console.error("Stránka nebyla nalezena:", pageId);
+
         return;
+
     }
 
     // Skrytí hlavní stránky
@@ -28,16 +31,21 @@ function showPage(pageId) {
 
     // Skrytí všech podstránek
     pages.forEach(page => {
+
         page.classList.remove("active");
+
     });
 
-    // Zobrazení vybrané podstránky
+    // Zobrazení vybrané stránky
     selectedPage.classList.add("active");
 
-    // Návrat na začátek stránky
+    // Návrat na začátek
     window.scrollTo({
+
         top: 0,
-        behavior: "smooth"
+
+        behavior: reducedMotion ? "auto" : "smooth"
+
     });
 
 }
@@ -55,7 +63,9 @@ function showHome() {
 
     // Skrytí všech podstránek
     document.querySelectorAll(".page").forEach(page => {
+
         page.classList.remove("active");
+
     });
 
     // Zobrazení hlavní stránky
@@ -63,8 +73,11 @@ function showHome() {
 
     // Návrat nahoru
     window.scrollTo({
+
         top: 0,
-        behavior: "smooth"
+
+        behavior: reducedMotion ? "auto" : "smooth"
+
     });
 
 }
@@ -124,7 +137,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const relations = document.getElementById("relations");
 
-    if (!home || !technology || !relations) {
+    const cv = document.getElementById("cv");
+
+    // Kontrola existence sekcí
+    if (
+        !home ||
+        !technology ||
+        !relations ||
+        !cv
+    ) {
 
         console.warn(
             "Některá část portfolia nebyla nalezena."
@@ -134,12 +155,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+    // Kontrola výchozího zobrazení
+    home.style.display = "block";
+
+    document.querySelectorAll(".page").forEach(page => {
+
+        page.classList.remove("active");
+
+    });
+
     console.log(
         "PETR JAKL – PERSONAL PORTFOLIO"
     );
 
     console.log(
         "Portfolio bylo úspěšně inicializováno."
+    );
+
+    console.log(
+        "Aktivní sekce: Technologie, Mezinárodní vztahy, Osobní dokumenty."
     );
 
     if (reducedMotion) {
@@ -151,3 +185,43 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 });
+
+
+/* =========================================
+   6. KONTROLA ODKAZŮ NA DOKUMENTY
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const documentLinks = document.querySelectorAll(
+        ".document-card"
+    );
+
+    documentLinks.forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            console.log(
+                "Otevírání dokumentu:",
+                link.getAttribute("href")
+            );
+
+        });
+
+    });
+
+});
+
+
+/* =========================================
+   7. OCHRANA PROTI CHYBĚJÍCÍM SEKČÍM
+========================================= */
+
+// Dostupné sekce:
+// technology
+// relations
+// cv
+
+console.log(
+    "PETR JAKL – JAVASCRIPT READY"
+);
